@@ -376,7 +376,7 @@ async function fetchBankStatements() {
                     <td style="white-space: nowrap; min-width: 110px;">${tDate || '-'}</td>
                     <td data-field="party_name" data-value="${escapeHtml(txn.party_name || '')}" style="min-width: 180px;">
                         <div class="party-container ${txn.representative_name ? 'needs-selection' : ''}">
-                            <div class="party-option selected party-pill" 
+                            <div class="party-option ${!txn.representative_name ? 'selected party-pill' : ''}" 
                                  onclick="selectParty(event, this, '${escapeHtml(txn.party_name || '')}')">
                                 <span>${txn.party_name || '-'}</span>
                             </div>
@@ -450,7 +450,7 @@ async function fetchInvoices() {
                     <td data-field="date" style="white-space: nowrap; min-width: 110px;">${tDate || '-'}</td>
                     <td data-field="party_name" data-value="${escapeHtml(txn.party_name || '')}" style="min-width: 180px;">
                         <div class="party-container ${txn.representative_name ? 'needs-selection' : ''}">
-                            <div class="party-option selected party-pill" 
+                            <div class="party-option ${!txn.representative_name ? 'selected party-pill' : ''}" 
                                  onclick="selectParty(event, this, '${escapeHtml(txn.party_name || '')}')">
                                 <span>${txn.party_name || '-'}</span>
                             </div>
