@@ -375,17 +375,17 @@ async function fetchBankStatements() {
                     <td style="text-align: center;"><input type="checkbox" class="row-checkbox"></td>
                     <td style="white-space: nowrap; min-width: 110px;">${tDate || '-'}</td>
                     <td data-field="party_name" data-value="${escapeHtml(txn.party_name || '')}" style="min-width: 180px;">
-                        <div class="party-container ${txn.representative_name ? 'needs-selection' : ''}">
-                            <div class="party-option ${!txn.representative_name ? 'selected party-pill' : ''}" 
+                        ${txn.representative_name ? `
+                        <div class="party-container needs-selection">
+                            <div class="party-option selected party-pill" 
                                  onclick="selectParty(event, this, '${escapeHtml(txn.party_name || '')}')">
                                 <span>${txn.party_name || '-'}</span>
                             </div>
-                            ${txn.representative_name ? `
                             <div class="party-option" 
                                  onclick="selectParty(event, this, '${escapeHtml(txn.representative_name)}')">
                                 ${txn.representative_name}
-                            </div>` : ''}
-                        </div>
+                            </div>
+                        </div>` : (txn.party_name || '-')}
                     </td>
                     <td style="min-width: 200px;">${txn.description || '-'}</td>
                     <td class="amount-debit" style="min-width: 100px;">${txn.debit_amount ? (txn.debit_amount + ' AED') : '-'}</td>
@@ -448,17 +448,17 @@ async function fetchInvoices() {
                     <td data-field="reference_number" style="min-width: 120px;"><strong>${txn.reference_number || '-'}</strong></td>
                     <td data-field="date" style="white-space: nowrap; min-width: 110px;">${tDate || '-'}</td>
                     <td data-field="party_name" data-value="${escapeHtml(txn.party_name || '')}" style="min-width: 180px;">
-                        <div class="party-container ${txn.representative_name ? 'needs-selection' : ''}">
-                            <div class="party-option ${!txn.representative_name ? 'selected party-pill' : ''}" 
+                        ${txn.representative_name ? `
+                        <div class="party-container needs-selection">
+                            <div class="party-option selected party-pill" 
                                  onclick="selectParty(event, this, '${escapeHtml(txn.party_name || '')}')">
                                 <span>${txn.party_name || '-'}</span>
                             </div>
-                            ${txn.representative_name ? `
                             <div class="party-option" 
                                  onclick="selectParty(event, this, '${escapeHtml(txn.representative_name)}')">
                                 ${txn.representative_name}
-                            </div>` : ''}
-                        </div>
+                            </div>
+                        </div>` : (txn.party_name || '-')}
                     </td>
                     <td data-field="description" style="min-width: 200px;">${txn.line_description || '-'}</td>
                     <td data-field="debit_amount" class="amount-debit" style="min-width: 100px;">${txn.debit_amount ? (txn.debit_amount.toString().replace(/^-/, '') + ' AED') : '-'}</td>
