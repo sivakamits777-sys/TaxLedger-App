@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ledger.ai</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background-orb orb-1"></div>
+    <div class="background-orb orb-2"></div>
+
+    <div class="container">
+        <header>
+            <h1>Ledger.ai</h1>
+            <p>Real-time transaction classifier</p>
+        </header>
+
+        <main>
+            <div class="card glass-panel">
+                <div class="input-group">
+                    <label>Description</label>
+                    <input type="text" id="description" placeholder="e.g. Uber India Pvt Ltd" autocomplete="off">
+                </div>
+
+                <div class="input-group">
+                    <label>Ledger Category</label>
+                    <div class="input-wrapper">
+                        <input type="text" id="ledger" placeholder="Start typing above..." autocomplete="off">
+                        <div id="match-indicator" class="match-badge hidden">
+                            <span class="icon">✨</span> Match Found
+                        </div>
+                    </div>
+                </div>
+
+                <button id="add-btn">Add to Knowledge Base</button>
+            </div>
+
+            <div class="recent-section">
+                <h3>Recent Memories</h3>
+                <div id="recent-list" class="recent-grid">
+                    <!-- Items injected here -->
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

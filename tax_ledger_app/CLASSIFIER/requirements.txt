@@ -1,0 +1,12 @@
+requests
+google-api-python-client
+google-auth-httplib2
+google-auth-oauthlib
+google-cloud-storage
+google-cloud-firestore
+firebase-admin
+vertexai
+python-dotenv
+pypdf
+openpyxl
+flask

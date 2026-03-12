@@ -1,0 +1,35 @@
+# Python
+venv/
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+pip-log.txt
+pip-delete-this-directory.txt
+.history/
+
+# Environment Variables
+.env
+tax_ledger_app/CLASSIFIER/.env
+
+# Security and Credentials
+tax_ledger_app/CLASSIFIER/client_secrets.json
+tax_ledger_app/CLASSIFIER/service_account_credentials.json
+tax_ledger_app/CLASSIFIER/token.json
+tax_ledger_app/CLASSIFIER/*.json
+
+# Data and Storage
+tax_ledger_app/local_storage/
+ledger_files/
+*.log
+
+# IDEs
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db

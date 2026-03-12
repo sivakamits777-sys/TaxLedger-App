@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaxLedger</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Include Lucide Icons for nice UI icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <!-- Login Overlay -->
+    <div id="login-overlay" class="login-wrapper">
+        <div class="login-box glass-panel">
+            <img src="logo.jpg" alt="Company Logo" class="login-logo">
+            <h2>Welcome Back</h2>
+            <p class="sub-text">Sign in to your TaxLedger account</p>
+            <form id="login-form">
+                <div class="input-group">
+                    <label>Email</label>
+                    <div class="input-with-icon">
+                        <i data-lucide="user"></i>
+                        <input type="email" id="email" placeholder="admin@taxledger" required>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>Password</label>
+                    <div class="input-with-icon">
+                        <i data-lucide="lock"></i>
+                        <input type="password" id="password" placeholder="••••••••" required>
+                    </div>
+                </div>
+                <button type="submit" class="btn-primary w-100">Sign In</button>
+                <div id="login-error" class="login-error" style="display:none;">Invalid credentials. Try admin@10xledger
+                    / 123</div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Sidebar Navigation -->
+    <nav class="sidebar glass-panel">
+        <div class="logo">
+            <img src="logo.jpg" alt="10xLedger Logo" class="logo-img">
+            <span>10xLedger</span>
+        </div>
+        <ul class="nav-links">
+            <li class="nav-item" data-target="uploads">
+                <i data-lucide="upload"></i>
+                <span>Uploads & Entries</span>
+            </li>
+            <li class="nav-item" data-target="bank-statements">
+                <i data-lucide="landmark"></i>
+                <span>Bank Statements</span>
+            </li>
+            <li class="nav-item active" data-target="invoices">
+                <i data-lucide="file-text"></i>
+                <span>Invoices</span>
+            </li>
+        </ul>
+        <div class="sidebar-bottom">
+            <a href="#" class="nav-item theme-toggle" id="theme-toggle">
+                <i data-lucide="moon" class="dark-icon"></i>
+                <i data-lucide="sun" class="light-icon" style="display: none;"></i>
+                <span class="theme-text">Dark Mode</span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+        <!-- Top Profile Bar -->
+        <header class="top-bar">
+            <!-- Space for global search or breadcrumbs if needed in future -->
+            <div class="top-bar-left">
+                <div class="tally-status" id="tally-status"
+                    style="display: flex; align-items: center; gap: 8px; font-weight: 500; font-size: 14px; background: var(--glass-bg); padding: 6px 14px; border-radius: 20px; border: 1px solid var(--border-color);">
+                    <span class="dot" id="tally-dot" style="background: var(--text-tertiary);"></span>
+                    <span id="tally-text">Tally: Checking...</span>
+                </div>
+            </div>
+
+            <div class="user-profile">
+                <div class="profile-info">
+                    <span class="profile-name">Admin User</span>
+                    <span class="profile-role">Administrator</span>
+                </div>
+                <div class="profile-avatar">
+                    <i data-lucide="user"></i>
+                </div>
+                <button id="btn-logout" class="btn-icon" title="Logout">
+                    <i data-lucide="log-out"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Uploads & Entries View -->
+        <section id="uploads" class="view">
+            <div class="view-header">
+                <div>
+                    <h1>Upload Documents</h1>
+                    <p>Upload bank statements, invoices, or receipts for processing.</p>
+                </div>
+            </div>
+
+            <div class="upload-zone" id="drop-zone">
+                <input type="file" id="file-input" style="display: none;" multiple
+                    accept=".pdf,.jpg,.jpeg,.png,.xls,.xlsx">
+                <div class="upload-icon">
+                    <i data-lucide="upload"></i>
+                </div>
+                <p class="upload-title"><strong style="cursor: pointer;" id="click-upload-text">Click to upload</strong>
+                    or drag and drop</p>
+                <p class="sub-text">PDF, JPG, PNG, or Excel files up to 25MB</p>
+            </div>
+
+            <div id="uploads-list" style="display:none;">
+                <div class="empty-state" style="padding: 40px 24px;">
+                    <p class="sub-text">No recent uploads.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bank Statements View -->
+        <section id="bank-statements" class="view">
+            <div class="view-header flex-between">
+                <div>
+                    <h1>Bank Statements</h1>
+                    <p>Reconcile transactions with AI-powered ledger mapping.</p>
+                </div>
+                <div class="header-actions">
+                    <input type="file" id="file-historic-bank" style="display:none;" accept=".csv,.xlsx">
+                    <button class="btn-outline" id="btn-historic-bank"><i data-lucide="upload"></i> Train</button>
+                    <button class="btn-outline" id="btn-preview-bank"><i data-lucide="eye"></i> Preview</button>
+                    <button class="btn-outline" id="btn-clear-bank"
+                        style="color:var(--error); border-color:var(--error);"><i data-lucide="trash-2"></i>
+                        Clear</button>
+                    <button class="btn-primary" id="btn-run-bank"><i data-lucide="play"></i> Predict Ledgers</button>
+                    <button class="btn-primary" id="btn-finalize-bank" style="background: var(--success);"><i
+                            data-lucide="check-circle"></i> Finalize</button>
+                    <button class="btn-primary" id="btn-tally-bank" style="background: #2563eb; color: #ffffff;"><i
+                            data-lucide="upload-cloud"></i> Push to Tally</button>
+                </div>
+            </div>
+            <div class="data-card glass-panel">
+                <div class="filter-bar">
+                    <div class="filters-left" style="display: flex; gap: 8px; align-items: center;">
+                        <span style="font-size: 14px; font-weight: 500; color: var(--text-secondary);"><i
+                                data-lucide="filter"></i> Date Range</span>
+                        <input type="date" id="bank-date-from"
+                            style="padding: 6px 12px; border-radius: 6px; border: 1px solid var(--border-color); background: var(--glass-bg); color: var(--text-primary);">
+                        <span style="color: var(--text-secondary);">to</span>
+                        <input type="date" id="bank-date-to"
+                            style="padding: 6px 12px; border-radius: 6px; border: 1px solid var(--border-color); background: var(--glass-bg); color: var(--text-primary);">
+                        <span
+                            style="font-size: 14px; font-weight: 500; color: var(--text-secondary); margin-left: 8px;"><i
+                                data-lucide="user"></i> Party</span>
+                        <input type="text" id="bank-party-filter" placeholder="Filter party..."
+                            style="padding: 6px 12px; border-radius: 6px; border: 1px solid var(--border-color); background: var(--glass-bg); color: var(--text-primary); width: 140px;">
+                    </div>
+                    <div class="filters-right">
+                        <button class="btn-outline" id="btn-delete-bank"
+                            style="color:var(--error); border-color:var(--error); border: none; font-size: 13px; font-weight: 500; margin-right: 8px;"><i
+                                data-lucide="x"></i> Delete Selected</button>
+                        <button class="btn-outline" id="btn-edit-bank"
+                            style="color:var(--text-primary); border-color:var(--border-color); font-size: 13px; font-weight: 500; margin-right: 8px;"><i
+                                data-lucide="edit-2"></i> Toggle Edit Mode</button>
+                        <button class="btn-primary" id="btn-save-bank"
+                            style="display:none; font-size: 13px; font-weight: 500; margin-right: 8px; background: var(--success);"><i
+                                data-lucide="save"></i> Save Edits</button>
+
+                        <button class="btn-outline" id="btn-clear-uploads-bank"
+                            style="color:var(--error); border-color:var(--error); border: none; font-size: 13px; font-weight: 500; margin-right: 8px;"><i
+                                data-lucide="trash-2"></i> Clear Uploads</button>
+                        <div class="search-box">
+                            <i data-lucide="search"></i>
+                            <input type="text" id="bank-search" placeholder="Search transactions...">
+                        </div>
+                        <button class="btn-icon" id="btn-export-bank" title="Export to JSON"><i
+                                data-lucide="download"></i></button>
+                    </div>
+                </div>
+                <div class="table-wrapper" style="overflow-x: auto; width: 100%;">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th style="width: 40px; text-align: center;"><input type="checkbox" id="bank-select-all"
+                                        class="row-checkbox"></th>
+                                <th onclick="sortTransactions('bank-statements', 1)"
+                                    style="cursor: pointer; white-space: nowrap;">DATE <i data-lucide="arrow-up-down"
+                                        style="width:14px;height:14px;vertical-align:middle;"></i></th>
+                                <th>PARTY NAME</th>
+                                <th>DESCRIPTION</th>
+                                <th>DEBIT</th>
+                                <th>CREDIT</th>
+                                <th>BALANCE</th>
+                                <th>LEDGER</th>
+                            </tr>
+                        </thead>
+                        <tbody id="bank-statements-tbody">
+                            <!-- Transactions appended dynamically -->
+                            <tr id="bank-empty-row">
+                                <td colspan="8" style="text-align: center; padding: 40px;">
+                                    <div class="empty-state" style="padding: 0;">
+                                        <p>No transactions found.</p>
+                                        <p class="sub-text">Run Ledger Classification to populate.</p>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="card-footer">
+                    <div class="footer-stats">
+                        Showing 0 transactions <span class="dot credit"></span> Credit <span class="dot debit"></span>
+                        Debit
+                    </div>
+                    <div class="pagination">
+                        <button class="btn-outline" disabled>Previous</button>
+                        <button class="btn-outline" disabled>Next</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Invoices View -->
+        <section id="invoices" class="view active" style="display: block;">
+            <div class="view-header flex-between">
+                <div>
+                    <h1>Invoices</h1>
+                    <p>Manage sales and purchase invoices.</p>
+                </div>
+                <div class="header-actions">
+                    <input type="file" id="file-historic-inv" style="display:none;" accept=".csv,.xlsx">
+                    <button class="btn-outline" id="btn-historic-inv"><i data-lucide="upload"></i> Train</button>
+                    <button class="btn-outline" id="btn-preview-inv"><i data-lucide="eye"></i> Preview</button>
+                    <button class="btn-outline" id="btn-clear-inv"
+                        style="color:var(--error); border-color:var(--error);"><i data-lucide="trash-2"></i>
+                        Clear</button>
+                    <button class="btn-primary" id="btn-run-inv"><i data-lucide="play"></i> Predict Ledgers</button>
+                    <button class="btn-primary" id="btn-finalize-inv" style="background: var(--success);"><i
+                            data-lucide="check-circle"></i> Finalize</button>
+                    <button class="btn-primary" id="btn-tally-inv" style="background: #2563eb; color: #ffffff;"><i
+                            data-lucide="upload-cloud"></i> Push to Tally</button>
+                </div>
+            </div>
+            <div class="data-card glass-panel">
+                <div class="filter-bar">
+                    <div class="filters-left" style="display: flex; gap: 8px; align-items: center;">
+                        <span style="font-size: 14px; font-weight: 500; color: var(--text-secondary);"><i
+                                data-lucide="filter"></i> Date Range</span>
+                        <input type="date" id="inv-date-from"
+                            style="padding: 6px 12px; border-radius: 6px; border: 1px solid var(--border-color); background: var(--glass-bg); color: var(--text-primary);">
+                        <span style="color: var(--text-secondary);">to</span>
+                        <input type="date" id="inv-date-to"
+                            style="padding: 6px 12px; border-radius: 6px; border: 1px solid var(--border-color); background: var(--glass-bg); color: var(--text-primary);">
+                        <span
+                            style="font-size: 14px; font-weight: 500; color: var(--text-secondary); margin-left: 8px;"><i
+                                data-lucide="user"></i> Party</span>
+                        <input type="text" id="inv-party-filter" placeholder="Filter party..."
+                            style="padding: 6px 12px; border-radius: 6px; border: 1px solid var(--border-color); background: var(--glass-bg); color: var(--text-primary); width: 140px;">
+                    </div>
+                    <div class="filters-right">
+                        <button class="btn-outline" id="btn-delete-inv"
+                            style="color:var(--error); border-color:var(--error); border: none; font-size: 13px; font-weight: 500; margin-right: 8px;"><i
+                                data-lucide="x"></i> Delete Selected</button>
+                        <button class="btn-outline" id="btn-edit-inv"
+                            style="color:var(--text-primary); border-color:var(--border-color); font-size: 13px; font-weight: 500; margin-right: 8px;"><i
+                                data-lucide="edit-2"></i> Toggle Edit Mode</button>
+                        <button class="btn-primary" id="btn-save-inv"
+                            style="display:none; font-size: 13px; font-weight: 500; margin-right: 8px; background: var(--success);"><i
+                                data-lucide="save"></i> Save Edits</button>
+                        <button class="btn-outline" id="btn-clear-uploads-inv"
+                            style="color:var(--error); border-color:var(--error); border: none; font-size: 13px; font-weight: 500; margin-right: 8px;"><i
+                                data-lucide="trash-2"></i> Clear Uploads</button>
+                        <div class="search-box">
+                            <i data-lucide="search"></i>
+                            <input type="text" id="inv-search" placeholder="Search invoices...">
+                        </div>
+                        <button class="btn-icon" id="btn-export-inv" title="Export to JSON"><i
+                                data-lucide="download"></i></button>
+                    </div>
+                </div>
+                <div class="table-wrapper" style="overflow-x: auto; width: 100%;">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th style="width: 40px; text-align: center;"><input type="checkbox" id="inv-select-all"
+                                        class="row-checkbox"></th>
+                                <th>INVOICE #</th>
+                                <th onclick="sortTransactions('invoices', 2)"
+                                    style="cursor: pointer; white-space: nowrap;">DATE <i data-lucide="arrow-up-down"
+                                        style="width:14px;height:14px;vertical-align:middle;"></i></th>
+                                <th>PARTY NAME</th>
+                                <th>DESCRIPTION</th>
+                                <th>DEBIT</th>
+                                <th>CREDIT</th>
+                                <th>LEDGER</th>
+                            </tr>
+                        </thead>
+                        <tbody id="invoices-tbody">
+                            <!-- Invoice items appended dynamically -->
+                            <tr id="invoice-empty-row">
+                                <td colspan="8" style="text-align: center; padding: 40px;">
+                                    <div class="empty-state" style="padding: 0;">
+                                        <p>No invoices found.</p>
+                                        <p class="sub-text">Run Ledger Classification to populate.</p>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <div class="card-footer">
+                        <div class="footer-stats">
+                            Showing 5 invoices
+                        </div>
+                        <div class="pagination">
+                            <button class="btn-outline">Previous</button>
+                            <button class="btn-outline">Next</button>
+                        </div>
+                    </div>
+                </div>
+        </section>
+    </main>
+
+    <script src="script.js?v=8"></script>
+</body>
+
+</html>
