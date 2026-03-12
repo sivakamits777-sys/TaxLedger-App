@@ -933,3 +933,13 @@ body {
     color: var(--text-muted);
     display: block;
 }
+/* Financial Amount Highlighting */
+.amount-debit {
+    color: #ef4444 !important;
+    font-weight: 600;
+}
+
+.amount-credit {
+    color: #10b981 !important;
+    font-weight: 600;
+}
