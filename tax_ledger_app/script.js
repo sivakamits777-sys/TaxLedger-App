@@ -389,9 +389,9 @@ async function fetchBankStatements() {
                         </div>
                     </td>
                     <td style="min-width: 200px;">${txn.description || '-'}</td>
-                    <td class="amount-debit" style="min-width: 100px;">${txn.debit_amount || '-'}</td>
-                    <td class="amount-credit" style="min-width: 100px;">${txn.credit_amount || '-'}</td>
-                    <td style="min-width: 100px;">${txn.balance_amount || '-'}</td>
+                    <td class="amount-debit" style="min-width: 100px;">${txn.debit_amount ? (txn.debit_amount + ' AED') : '-'}</td>
+                    <td class="amount-credit" style="min-width: 100px;">${txn.credit_amount ? (txn.credit_amount + ' AED') : '-'}</td>
+                    <td style="min-width: 100px;">${txn.balance_amount ? (txn.balance_amount + ' AED') : '-'}</td>
                     <td style="min-width: 180px;">
                         ${getLedgerSelectHTML('bank-statements', txn.description || '')}
                     </td>
@@ -463,8 +463,8 @@ async function fetchInvoices() {
                         </div>
                     </td>
                     <td data-field="description" style="min-width: 200px;">${txn.line_description || '-'}</td>
-                    <td data-field="debit_amount" class="amount-debit" style="min-width: 100px;">${txn.debit_amount ? (txn.debit_amount.toString().replace(/^-/, '')) : '-'}</td>
-                    <td data-field="credit_amount" class="amount-credit" style="min-width: 100px;">${txn.credit_amount ? (txn.credit_amount.toString().replace(/^-/, '')) : '-'}</td>
+                    <td data-field="debit_amount" class="amount-debit" style="min-width: 100px;">${txn.debit_amount ? (txn.debit_amount.toString().replace(/^-/, '') + ' AED') : '-'}</td>
+                    <td data-field="credit_amount" class="amount-credit" style="min-width: 100px;">${txn.credit_amount ? (txn.credit_amount.toString().replace(/^-/, '') + ' AED') : '-'}</td>
                     <td style="min-width: 180px;">
                         ${getLedgerSelectHTML('invoices', txn.line_description || txn.party_name || '')}
                     </td>
