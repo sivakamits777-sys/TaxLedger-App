@@ -382,7 +382,6 @@ async function fetchBankStatements() {
                             </div>
                             ${txn.representative_name ? `
                             <div class="party-option" 
-                                 style="padding: 4px 10px; border-radius: 20px; cursor: pointer; font-size: 11px; background: rgba(0,0,0,0.05); color: #64748b; border: 1px solid transparent; text-align: center; margin-top: 4px;"
                                  onclick="selectParty(event, this, '${escapeHtml(txn.representative_name)}')">
                                 ${txn.representative_name}
                             </div>` : ''}
@@ -456,7 +455,6 @@ async function fetchInvoices() {
                             </div>
                             ${txn.representative_name ? `
                             <div class="party-option" 
-                                 style="padding: 4px 10px; border-radius: 20px; cursor: pointer; font-size: 11px; background: rgba(0,0,0,0.05); color: #64748b; border: 1px solid transparent; text-align: center; margin-top: 4px;"
                                  onclick="selectParty(event, this, '${escapeHtml(txn.representative_name)}')">
                                 ${txn.representative_name}
                             </div>` : ''}
