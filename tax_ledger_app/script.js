@@ -373,29 +373,26 @@ async function fetchBankStatements() {
                 tr.setAttribute('data-txn-idx', tIdx);
                 tr.innerHTML = `
                     <td style="text-align: center;"><input type="checkbox" class="row-checkbox"></td>
-                    <td style="white-space: nowrap;">${tDate || '-'}</td>
-                    <td data-field="party_name" data-value="${escapeHtml(txn.party_name || '')}">
-                        <div class="party-container ${txn.representative_name ? 'needs-selection' : ''}" style="display: flex; flex-direction: column; gap: 4px;">
-                            <div class="party-option selected" 
-                                 style="padding: 6px 10px; border-radius: 6px; cursor: pointer; border: 1px solid transparent; font-size: 13px; background: #0284c7; color: #ffffff; display: flex; align-items: center; gap: 8px;"
+                    <td style="white-space: nowrap; min-width: 110px;">${tDate || '-'}</td>
+                    <td data-field="party_name" data-value="${escapeHtml(txn.party_name || '')}" style="min-width: 180px;">
+                        <div class="party-container ${txn.representative_name ? 'needs-selection' : ''}">
+                            <div class="party-option selected party-pill" 
                                  onclick="selectParty(event, this, '${escapeHtml(txn.party_name || '')}')">
-                                <span class="select-dot" style="width: 8px; height: 8px; border-radius: 50%; background: #ffffff; flex-shrink: 0; border: 1px solid rgba(255,255,255,0.3);"></span>
-                                <span style="font-weight: 600;">${txn.party_name || '-'}</span>
+                                <span>${txn.party_name || '-'}</span>
                             </div>
                             ${txn.representative_name ? `
                             <div class="party-option" 
-                                 style="padding: 6px 10px; border-radius: 6px; cursor: pointer; border: 1px solid transparent; font-size: 13px; background: rgba(0,0,0,0.05); color: var(--text-main); display: flex; align-items: center; gap: 8px;"
+                                 style="padding: 4px 10px; border-radius: 20px; cursor: pointer; font-size: 11px; background: rgba(0,0,0,0.05); color: #64748b; border: 1px solid transparent; text-align: center; margin-top: 4px;"
                                  onclick="selectParty(event, this, '${escapeHtml(txn.representative_name)}')">
-                                <span class="select-dot" style="width: 8px; height: 8px; border-radius: 50%; background: transparent; flex-shrink: 0; border: 1px solid rgba(0,0,0,0.1);"></span>
-                                <span style="font-weight: 600;">${txn.representative_name}</span>
+                                ${txn.representative_name}
                             </div>` : ''}
                         </div>
                     </td>
-                    <td>${txn.description || '-'}</td>
-                    <td style="color:var(--error);">${txn.debit_amount || '-'}</td>
-                    <td style="color:var(--success);">${txn.credit_amount || '-'}</td>
-                    <td>${txn.balance_amount || '-'}</td>
-                    <td>
+                    <td style="min-width: 200px;">${txn.description || '-'}</td>
+                    <td class="amount-debit" style="min-width: 100px;">${txn.debit_amount || '-'}</td>
+                    <td class="amount-credit" style="min-width: 100px;">${txn.credit_amount || '-'}</td>
+                    <td style="min-width: 100px;">${txn.balance_amount || '-'}</td>
+                    <td style="min-width: 180px;">
                         ${getLedgerSelectHTML('bank-statements', txn.description || '')}
                     </td>
                 `;
@@ -449,29 +446,26 @@ async function fetchInvoices() {
                 tr.setAttribute('data-txn-idx', tIdx);
                 tr.innerHTML = `
                     <td style="text-align: center;"><input type="checkbox" class="row-checkbox"></td>
-                    <td data-field="reference_number">${txn.reference_number || '-'}</td>
-                    <td data-field="date" style="white-space: nowrap;">${tDate || '-'}</td>
-                    <td data-field="party_name" data-value="${escapeHtml(txn.party_name || '')}">
-                        <div class="party-container ${txn.representative_name ? 'needs-selection' : ''}" style="display: flex; flex-direction: column; gap: 4px;">
-                            <div class="party-option selected" 
-                                 style="padding: 6px 10px; border-radius: 6px; cursor: pointer; border: 1px solid transparent; font-size: 13px; background: #0284c7; color: #ffffff; display: flex; align-items: center; gap: 8px;"
+                    <td data-field="reference_number" style="min-width: 120px;"><strong>${txn.reference_number || '-'}</strong></td>
+                    <td data-field="date" style="white-space: nowrap; min-width: 110px;">${tDate || '-'}</td>
+                    <td data-field="party_name" data-value="${escapeHtml(txn.party_name || '')}" style="min-width: 180px;">
+                        <div class="party-container ${txn.representative_name ? 'needs-selection' : ''}">
+                            <div class="party-option selected party-pill" 
                                  onclick="selectParty(event, this, '${escapeHtml(txn.party_name || '')}')">
-                                <span class="select-dot" style="width: 8px; height: 8px; border-radius: 50%; background: #ffffff; flex-shrink: 0; border: 1px solid rgba(255,255,255,0.3);"></span>
-                                <span style="font-weight: 600;">${txn.party_name || '-'}</span>
+                                <span>${txn.party_name || '-'}</span>
                             </div>
                             ${txn.representative_name ? `
                             <div class="party-option" 
-                                 style="padding: 6px 10px; border-radius: 6px; cursor: pointer; border: 1px solid transparent; font-size: 13px; background: rgba(0,0,0,0.05); color: var(--text-main); display: flex; align-items: center; gap: 8px;"
+                                 style="padding: 4px 10px; border-radius: 20px; cursor: pointer; font-size: 11px; background: rgba(0,0,0,0.05); color: #64748b; border: 1px solid transparent; text-align: center; margin-top: 4px;"
                                  onclick="selectParty(event, this, '${escapeHtml(txn.representative_name)}')">
-                                <span class="select-dot" style="width: 8px; height: 8px; border-radius: 50%; background: transparent; flex-shrink: 0; border: 1px solid rgba(0,0,0,0.1);"></span>
-                                <span style="font-weight: 600;">${txn.representative_name}</span>
+                                ${txn.representative_name}
                             </div>` : ''}
                         </div>
                     </td>
-                    <td data-field="description">${txn.line_description || '-'}</td>
-                    <td data-field="debit_amount" style="color:var(--error);">${txn.debit_amount ? (txn.debit_amount.toString().replace(/^-/, '')) : '-'}</td>
-                    <td data-field="credit_amount" style="color:var(--success);">${txn.credit_amount ? (txn.credit_amount.toString().replace(/^-/, '')) : '-'}</td>
-                    <td>
+                    <td data-field="description" style="min-width: 200px;">${txn.line_description || '-'}</td>
+                    <td data-field="debit_amount" class="amount-debit" style="min-width: 100px;">${txn.debit_amount ? (txn.debit_amount.toString().replace(/^-/, '')) : '-'}</td>
+                    <td data-field="credit_amount" class="amount-credit" style="min-width: 100px;">${txn.credit_amount ? (txn.credit_amount.toString().replace(/^-/, '')) : '-'}</td>
+                    <td style="min-width: 180px;">
                         ${getLedgerSelectHTML('invoices', txn.line_description || txn.party_name || '')}
                     </td>
                 `;
@@ -1323,33 +1317,21 @@ function selectParty(event, el, value) {
     const container = el.closest('.party-container');
     const td = el.closest('td');
 
-    // Update selection classes and styles for all options in this container
+    // Reset all options
     container.querySelectorAll('.party-option').forEach(opt => {
-        opt.classList.remove('selected');
-        // Unselected style
+        opt.classList.remove('selected', 'party-pill');
         opt.style.background = 'rgba(0,0,0,0.05)';
-        opt.style.color = 'var(--text-main)';
-        const dot = opt.querySelector('.select-dot');
-        if (dot) {
-            dot.style.background = 'transparent';
-            dot.style.borderColor = 'rgba(0,0,0,0.1)';
-        }
+        opt.style.color = '#64748b';
+        opt.style.borderRadius = '20px';
     });
 
-    el.classList.add('selected');
-    // Selected style
-    el.style.background = '#0284c7';
-    el.style.color = '#ffffff';
-    const dot = el.querySelector('.select-dot');
-    if (dot) {
-        dot.style.background = '#ffffff';
-        dot.style.borderColor = 'rgba(255,255,255,0.3)';
-    }
+    // Mark selected
+    el.classList.add('selected', 'party-pill');
+    el.style.background = '';
+    el.style.color = '';
 
-    // Update cell value for extraction
+    // Update cell value
     td.setAttribute('data-value', value);
-
-    console.log(`Selected party: ${value}`);
 }
 window.selectParty = selectParty;
 
